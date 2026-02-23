@@ -1,0 +1,886 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background:
+    radial-gradient(circle at 20% 30%, #1a1a1a 0%, #0b0b0b 40%),
+    linear-gradient(to bottom, #0b0b0b, #111111);
+  color: #e8e6e3;
+  overflow-x: hidden;
+}
+
+/* NAV */
+
+.nav {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  padding: 20px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+nav ul {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+nav a {
+  text-decoration: none;
+  color: #e8e6e3;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+nav a:hover {
+  color: #d6a85f;
+}
+
+.nav-indicator {
+  position: absolute;
+  height: 2px;
+  background: #d6a85f;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  transition: all 0.3s ease;
+}
+
+/* SECTIONS */
+
+section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 100px 8% 80px;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  padding-top: 140px;
+}
+
+.title {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  margin-bottom: 16px;
+}
+
+.role {
+  font-size: 1.2rem;
+  color: #d6a85f;
+  margin-bottom: 20px;
+}
+
+.intro {
+  max-width: 500px;
+  line-height: 1.6;
+  margin-bottom: 28px;
+  opacity: 0.9;
+}
+
+.hero-image img {
+  width: 320px;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+}
+
+.value p {
+  font-size: 1.2rem;
+  opacity: 0.85;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.project-card {
+  padding: 30px;
+  background: #151515;
+  border-radius: 14px;
+  transition: all 0.3s ease;
+}
+
+.project-card:hover {
+  background: #1e1e1e;
+  transform: translateY(-4px);
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  background: #d6a85f;
+  color: #0b0b0b;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: #f0c67d;
+  box-shadow: 0 10px 30px rgba(214,168,95,0.3);
+}
+
+footer {
+  text-align: center;
+  padding: 40px 0;
+  font-size: 0.9rem;
+  opacity: 0.6;
+}
+
+/* Reveal Animation */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ================= ABOUT SECTION ================= */
+
+.about-section {
+  padding: 100px 6%;
+  position: relative;
+}
+
+.about-container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.section-title {
+  font-size: 2.4rem;
+  margin-bottom: 25px;
+}
+
+.about-intro {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  opacity: 0.9;
+  margin-bottom: 18px;
+}
+
+.sub-title {
+  font-size: 1.4rem;
+  margin: 40px 0 18px;
+}
+
+/* ================= SKILLS ================= */
+
+.skill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.skill-chip {
+  padding: 8px 14px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  backdrop-filter: blur(6px);
+  transition: all 0.3s ease;
+}
+
+.skill-chip:hover {
+  transform: translateY(-3px);
+  background: rgba(212,175,55,0.15);
+  border-color: rgba(212,175,55,0.5);
+}
+
+/* ================= EXPERIENCE ================= */
+
+.experience-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.experience-card {
+  padding: 22px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  transition: all 0.35s ease;
+}
+
+.experience-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(212,175,55,0.5);
+}
+
+.exp-role {
+  font-size: 0.85rem;
+  opacity: 0.7;
+  margin: 6px 0 10px;
+}
+
+/* ================= TIMELINE ================= */
+
+.timeline {
+  position: relative;
+  margin: 60px 0 80px;
+  padding-left: 60px; /* ← increased for clean breathing room */
+  border-left: 2px solid rgba(106, 74, 60, 0.25);
+}
+
+
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 48px;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -42px; /* ← aligns dot perfectly on the line */
+  top: 10px;
+  width: 16px;
+  height: 16px;
+  background: linear-gradient(135deg, #6a4a3c, #d4a574);
+  border-radius: 50%;
+  box-shadow: 0 0 18px rgba(212,165,116,0.45);
+}
+
+
+
+.timeline-content h4 {
+  letter-spacing: 0.3px;
+}
+
+.timeline-content p {
+  letter-spacing: 0.2px;
+  line-height: 1.6;
+}
+
+
+
+
+/* ================= REVEAL ANIMATION ================= */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* =========================
+   ABOUT CINEMATIC REVEALS
+   ========================= */
+
+/* base reveal state */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+/* visible state */
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* stagger helpers */
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
+.reveal-delay-4 { transition-delay: 0.32s; }
+
+/* skill chip float */
+.skill-chip {
+  transition: all 0.35s ease, transform 0.6s ease;
+}
+
+.skill-chip.reveal {
+  transform: translateY(20px) scale(0.95);
+}
+
+.skill-chip.reveal.active {
+  transform: translateY(0) scale(1);
+}
+
+/* experience card lift */
+.experience-card.reveal {
+  transform: translateY(50px);
+}
+
+.experience-card.reveal.active {
+  transform: translateY(0);
+}
+/* =========================
+   GRAPHICS PAGE
+   ========================= */
+
+.graphics-hero {
+  padding: 140px 8% 60px;
+  text-align: center;
+}
+
+.graphics-intro {
+  max-width: 720px;
+  margin: 20px auto 10px;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #5a4a42;
+}
+
+.graphics-sub {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  color: #a67c52;
+  margin-top: 10px;
+}
+
+/* gallery */
+
+.graphics-gallery {
+  padding: 40px 8% 100px;
+}
+
+.graphics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px;
+}
+
+.graphics-item {
+  width: 100%;
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+
+.graphics-item:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 30px 70px rgba(0,0,0,0.12);
+}
+/* =========================
+   PROJECT CARD LINK FIX
+   ========================= */
+
+.project-card {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+/* remove blue/purple link states */
+.project-card:link,
+.project-card:visited,
+.project-card:hover,
+.project-card:active {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* optional premium cursor feel */
+.project-card {
+  cursor: pointer;
+}
+
+/* ===== PAGE BASE ===== */
+.content-writing-page {
+  background: radial-gradient(circle at top, #0b0f24, #050814 60%);
+  color: #e6ecff;
+  font-family: "Inter", "Poppins", sans-serif;
+}
+
+/* NAV */
+.projects-nav {
+  padding: 30px 8%;
+}
+
+.back-home-btn {
+  text-decoration: none;
+  color: #9fb4ff;
+  font-weight: 500;
+  transition: 0.3s ease;
+}
+
+.back-home-btn:hover {
+  color: #ffffff;
+}
+
+/* HERO */
+.content-hero {
+  text-align: center;
+  padding: 60px 8% 40px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.content-hero h1 {
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  margin-bottom: 20px;
+  letter-spacing: -0.5px;
+}
+
+.content-intro {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #b8c2ff;
+}
+
+.content-transition {
+  margin-top: 24px;
+  font-style: italic;
+  color: #8ea2ff;
+}
+
+/* ================================
+   CONTENT WRITING PAGE — PREMIUM
+   Palette: Coffee + Milk White
+================================ */
+
+/* ---------- PAGE BASE ---------- */
+.content-writing-page{
+  background:
+    radial-gradient(circle at 20% 10%, rgba(111,78,55,0.18), transparent 55%),
+    radial-gradient(circle at 80% 90%, rgba(193,154,107,0.12), transparent 55%),
+    #0f0b09;
+  color: #f5efe8;
+}
+
+/* ---------- HERO ---------- */
+.content-hero{
+  max-width: 900px;
+  margin: 120px auto 60px;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.content-hero h1{
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2.4rem, 4vw, 3.2rem);
+  color: #f5efe8;
+  margin-bottom: 22px;
+  letter-spacing: 0.5px;
+}
+
+.content-intro{
+  font-family: "Inter", sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #e6ded6;
+  margin-bottom: 18px;
+}
+
+.content-transition{
+  margin-top: 28px;
+  font-style: italic;
+  color: #c9a27e;
+  font-family: "Playfair Display", serif;
+}
+
+/* ---------- ARTICLES SECTION ---------- */
+.articles-section{
+  max-width: 1200px;
+  margin: 40px auto 100px;
+  padding: 0 24px;
+}
+
+.articles-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+}
+
+/* ---------- ARTICLE CARD ---------- */
+.article-card{
+  background: linear-gradient(
+    145deg,
+    rgba(111,78,55,0.22),
+    rgba(193,154,107,0.08)
+  );
+  border: 1px solid rgba(193,154,107,0.18);
+  border-radius: 18px;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  transition: all 0.35s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.article-card:hover{
+  transform: translateY(-6px) scale(1.01);
+  border-color: rgba(193,154,107,0.45);
+  box-shadow:
+    0 18px 40px rgba(0,0,0,0.45),
+    0 0 0 1px rgba(193,154,107,0.15);
+}
+
+/* ---------- IMAGE ---------- */
+.article-card img{
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+  filter: saturate(1.05) contrast(1.02);
+  transition: transform 0.5s ease;
+}
+
+.article-card:hover img{
+  transform: scale(1.05);
+}
+
+/* ---------- CONTENT ---------- */
+.article-content{
+  padding: 20px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* title */
+.article-content h3{
+  font-family: "Playfair Display", serif;
+  font-size: 1.22rem;
+  color: #f5efe8;
+  margin-bottom: 10px;
+  line-height: 1.35;
+  letter-spacing: 0.3px;
+}
+
+/* synopsis */
+.synopsis{
+  font-family: "Inter", sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #e6ded6;
+  letter-spacing: 0.2px;
+  margin-bottom: 18px;
+}
+
+/* ---------- READ MORE BUTTON ---------- */
+.read-more-btn{
+  margin-top: auto;
+  align-self: flex-start;
+  text-decoration: none;
+  font-family: "Inter", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #f5efe8;
+  background: linear-gradient(
+    135deg,
+    #6f4e37,
+    #c19a6b
+  );
+  padding: 10px 18px;
+  border-radius: 999px;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 16px rgba(111,78,55,0.35);
+}
+
+.read-more-btn:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(193,154,107,0.35);
+}
+
+/* ---------- CTA SECTION ---------- */
+.content-writing-page .contact{
+  background: linear-gradient(
+    145deg,
+    rgba(111,78,55,0.25),
+    rgba(193,154,107,0.10)
+  );
+  border-top: 1px solid rgba(193,154,107,0.18);
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px){
+
+  .content-hero{
+    margin-top: 100px;
+  }
+
+  .article-card img{
+    height: 180px;
+  }
+
+  .article-content{
+    padding: 18px;
+  }
+}
+
+/* =========================================
+   PAGE SELECTION EFFECTS — PREMIUM LAYER
+========================================= */
+
+/* ---- soft ambient breathing on cards ---- */
+.article-card{
+  position: relative;
+  overflow: hidden;
+}
+
+.article-card::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 50%),
+    rgba(193,154,107,0.18),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.article-card:hover::before{
+  opacity: 1;
+}
+
+/* ---- premium title shimmer ---- */
+.article-content h3{
+  position: relative;
+}
+
+.article-content h3::after{
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #c19a6b,
+    transparent
+  );
+  transition: width 0.4s ease;
+}
+
+.article-card:hover h3::after{
+  width: 100%;
+}
+
+/* ---- magnetic button polish ---- */
+.read-more-btn{
+  position: relative;
+  overflow: hidden;
+}
+
+.read-more-btn::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.25),
+    transparent
+  );
+  transform: translateX(-120%);
+  transition: transform 0.6s ease;
+}
+
+.read-more-btn:hover::after{
+  transform: translateX(120%);
+}
+
+/* ---- hero subtle glow ---- */
+.content-hero{
+  position: relative;
+}
+
+.content-hero::after{
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(
+    circle,
+    rgba(193,154,107,0.12),
+    transparent 70%
+  );
+  top: -120px;
+  left: 50%;
+  transform: translateX(-50%);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+/* ========================================
+   PAGE TRANSITION — CINEMATIC FADE
+======================================== */
+
+.page-transition{
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+      circle at center,
+      rgba(111,78,55,0.35),
+      rgba(15,11,9,0.98)
+  );
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(1.05);
+  transition:
+    opacity 0.6s cubic-bezier(.77,0,.18,1),
+    transform 0.6s cubic-bezier(.77,0,.18,1);
+}
+
+/* active state */
+.page-transition.active{
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ========================================
+   COMING SOON — PREMIUM PLACEHOLDER
+======================================== */
+
+.coming-soon{
+  min-height: 70vh;
+  padding: 140px 24px 100px;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.coming-line{
+  font-family: "Inter", sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #e6ded6;
+  margin-bottom: 14px;
+}
+
+.coming-accent{
+  margin: 26px 0 34px;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  color: #c19a6b;
+  font-size: 1.1rem;
+}
+
+/* ========================================
+   MOBILE OPTIMIZATION — GLOBAL
+======================================== */
+
+@media (max-width: 768px){
+
+  /* ---------- NAV ---------- */
+  .nav{
+    padding: 14px 18px;
+  }
+
+  .nav ul{
+    gap: 18px;
+  }
+
+  .nav a{
+    font-size: 0.9rem;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    flex-direction: column;
+    text-align: center;
+    gap: 32px;
+    padding: 110px 20px 60px;
+  }
+
+  .hero-text{
+    max-width: 100%;
+  }
+
+  .hero-image img{
+    width: 85%;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .title{
+    font-size: clamp(2rem, 7vw, 2.6rem);
+  }
+
+  .intro{
+    font-size: 0.95rem;
+  }
+
+  /* ---------- BUTTONS ---------- */
+  .btn,
+  .read-more-btn{
+    padding: 12px 20px;
+    font-size: 0.9rem;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-container{
+    padding: 0 20px;
+  }
+
+  .skills-block,
+  .experience-block,
+  .timeline-block{
+    margin-top: 32px;
+  }
+
+  /* ---------- PROJECT GRID ---------- */
+  .project-grid{
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  /* ---------- ARTICLES ---------- */
+  .articles-grid{
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .article-card img{
+    height: 190px;
+  }
+
+  /* ---------- COMING SOON ---------- */
+  .coming-soon{
+    padding: 110px 20px 70px;
+  }
+}
+
+/* better tap targets on mobile */
+button,
+.btn,
+.read-more-btn,
+.nav a{
+  min-height: 44px;
+}
